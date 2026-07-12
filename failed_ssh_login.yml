@@ -1,0 +1,22 @@
+title: Multiple Failed SSH Logins
+id: 100001
+status: experimental
+description: Detect more than 10 failed SSH login attempts within 5 minutes
+author: Sonal Rana
+logsource:
+    product: linux
+    service: sshd
+
+detection:
+    selection:
+        message|contains:
+            - "Failed password"
+
+    timeframe: 5m
+
+    condition: selection | count() by src_ip > 10
+
+level: high
+
+tags:
+    - attack.credential_access
